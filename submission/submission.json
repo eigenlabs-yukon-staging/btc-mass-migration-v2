@@ -1,23 +1,37 @@
 {
   "version": 1,
-  "title": "Starting submission: sweep every coin before the sunset",
+  "title": "In-place migration with hashes only: lightest lifetime weight",
   "claims": [
-    "For the protocol declared in this submission's migration_model check (both classes use sweep: before the sunset each coin is spent with an ordinary signature into a new output locked by a post-quantum key), the protected checker returns passed: true, lifetime_wu_per_coin 1194.636 and rush_blocks 17623.628339. This is a statement about the symbolic model and cost table of rules.md only. It relies on the sunset preceding T_Q. It is not a claim of security on Bitcoin mainnet or of optimality."
+    "For the protocol declared in this submission's migration_model check, the protected checker returns passed: true, lifetime_wu_per_coin 410.382 and rush_blocks 448.921856. It relies on both timing assumptions the checker reports: the sunset precedes T_Q, and a broadcast spend is included within D blocks. This is a statement about the symbolic model and cost table of rules.md only. It is not a claim of security on Bitcoin mainnet or of optimality."
   ],
   "experiments": [],
   "checks": [
     {
       "check": "migration_model",
       "inputs": {
-        "protocol_name": "baseline-sweep",
-        "hidden_mode": "sweep",
-        "hidden_entries": [],
+        "protocol_name": "commit-reveal-b2-b4-b2",
+        "hidden_mode": "inplace",
+        "hidden_entries": [
+          "post|1|H(PK(sk),tx)"
+        ],
         "hidden_fields": [],
-        "hidden_checks": [],
-        "exposed_mode": "sweep",
-        "exposed_entries": [],
-        "exposed_fields": [],
-        "exposed_checks": []
+        "hidden_checks": [
+          "committed(aged,H(pubkey,tx))"
+        ],
+        "exposed_mode": "inplace",
+        "exposed_entries": [
+          "pre|2|H(sk,r)",
+          "post|1|H(r,tx)"
+        ],
+        "exposed_fields": [
+          "k=sk",
+          "u=r"
+        ],
+        "exposed_checks": [
+          "eq(PK(k),pubkey)",
+          "committed(pre_sunset,H(k,u))",
+          "committed(aged,H(u,tx))"
+        ]
       }
     }
   ]
