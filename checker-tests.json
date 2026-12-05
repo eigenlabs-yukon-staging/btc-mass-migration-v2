@@ -1,0 +1,805 @@
+[
+ {
+  "id": "baseline-sweep",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "baseline-sweep",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 1194.636,
+   "rush_blocks": 17623.628339,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": false,
+   "uses_pq_signature": true
+  }
+ },
+ {
+  "id": "inplace-pq",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "inplace-pq",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),PQPK(q))"
+   ],
+   "hidden_fields": [
+    "b=PQPK(q)",
+    "z=PQSIG(q,tx)"
+   ],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,b))",
+    "pqverify(b,tx,z)"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),PQPK(q),ECSIG(sk,PQPK(q)))"
+   ],
+   "exposed_fields": [
+    "b=PQPK(q)",
+    "s=ECSIG(sk,PQPK(q))",
+    "z=PQSIG(q,tx)"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,b,s)",
+    "committed(pre_sunset,H(pubkey,b,s))",
+    "pqverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 1007.866,
+   "rush_blocks": 1795.687392,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": true
+  }
+ },
+ {
+  "id": "inplace-commit-reveal-sig",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "inplace-commit-reveal-sig",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),H(r),ECSIG(sk,H(r)))",
+    "post|0|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "u=r",
+    "s=ECSIG(sk,H(r))"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,H(u),s)",
+    "committed(pre_sunset,H(pubkey,H(u),s))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 462.928,
+   "rush_blocks": 1795.687392,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": false
+  }
+ },
+ {
+  "id": "inplace-commit-reveal-key",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "inplace-commit-reveal-key",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(sk,r)",
+    "post|0|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "k=sk",
+    "u=r"
+   ],
+   "exposed_checks": [
+    "eq(PK(k),pubkey)",
+    "committed(pre_sunset,H(k,u))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 451.984,
+   "rush_blocks": 1795.687392,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": false
+  }
+ },
+ {
+  "id": "commit-reveal-b2-b4-b2",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "commit-reveal-b2-b4-b2",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|1|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|2|H(sk,r)",
+    "post|1|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "k=sk",
+    "u=r"
+   ],
+   "exposed_checks": [
+    "eq(PK(k),pubkey)",
+    "committed(pre_sunset,H(k,u))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 410.382,
+   "rush_blocks": 448.921856,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": false
+  }
+ },
+ {
+  "id": "commit-reveal-b2-b4096-b2",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "commit-reveal-b2-b4096-b2",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|1|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|12|H(sk,r)",
+    "post|1|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "k=sk",
+    "u=r"
+   ],
+   "exposed_checks": [
+    "eq(PK(k),pubkey)",
+    "committed(pre_sunset,H(k,u))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 509.573,
+   "rush_blocks": 0.438432,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": false
+  }
+ },
+ {
+  "id": "commit-reveal-b2-b67m-b2",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "commit-reveal-b2-b67m-b2",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|1|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|26|H(sk,r)",
+    "post|1|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "k=sk",
+    "u=r"
+   ],
+   "exposed_checks": [
+    "eq(PK(k),pubkey)",
+    "committed(pre_sunset,H(k,u))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 662.778,
+   "rush_blocks": 3.2e-05,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": false
+  }
+ },
+ {
+  "id": "no-wait-pq",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "no-wait-pq",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "pre|0|H(PK(sk),PQPK(q))"
+   ],
+   "hidden_fields": [
+    "b=PQPK(q)",
+    "z=PQSIG(q,tx)"
+   ],
+   "hidden_checks": [
+    "committed(pre_sunset,H(pubkey,b))",
+    "pqverify(b,tx,z)"
+   ],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(sk,PQPK(q))"
+   ],
+   "exposed_fields": [
+    "k=sk",
+    "b=PQPK(q)",
+    "z=PQSIG(q,tx)"
+   ],
+   "exposed_checks": [
+    "eq(PK(k),pubkey)",
+    "committed(pre_sunset,H(k,b))",
+    "pqverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 996.922,
+   "rush_blocks": 5250.547968,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": false,
+   "uses_pq_signature": true
+  }
+ },
+ {
+  "id": "hidden-inplace-exposed-sweep",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "hidden-inplace-exposed-sweep",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": true,
+   "lifetime_wu_per_coin": 662.314,
+   "rush_blocks": 5639.580716,
+   "needs_sunset_before_q": true,
+   "needs_inclusion_within_d": true,
+   "uses_pq_signature": true
+  }
+ },
+ {
+  "id": "hidden-todays-rule",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "exposed-todays-rule",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "hidden-unbound-reveal",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),r)"
+   ],
+   "hidden_fields": [
+    "u=r"
+   ],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,u))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "hidden-commitment-without-key",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(r,tx)"
+   ],
+   "hidden_fields": [
+    "u=r"
+   ],
+   "hidden_checks": [
+    "committed(aged,H(u,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "hidden-commitment-any-time",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|0|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(any,H(pubkey,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "exposed-commit-reveal-only",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "post|0|H(PK(sk),tx)"
+   ],
+   "exposed_fields": [],
+   "exposed_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "exposed-squat",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),PQPK(q))"
+   ],
+   "exposed_fields": [
+    "b=PQPK(q)",
+    "s=ECSIG(sk,PQPK(q))",
+    "z=PQSIG(q,tx)"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,b,s)",
+    "committed(pre_sunset,H(pubkey,b))",
+    "pqverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "exposed-late-registration",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),PQPK(q),ECSIG(sk,PQPK(q)))"
+   ],
+   "exposed_fields": [
+    "b=PQPK(q)",
+    "s=ECSIG(sk,PQPK(q))",
+    "z=PQSIG(q,tx)"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,b,s)",
+    "committed(aged,H(pubkey,b,s))",
+    "pqverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "exposed-ec-new-key",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),PK(r),ECSIG(sk,PK(r)))"
+   ],
+   "exposed_fields": [
+    "b=PK(r)",
+    "s=ECSIG(sk,PK(r))",
+    "z=ECSIG(r,tx)"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,b,s)",
+    "committed(pre_sunset,H(pubkey,b,s))",
+    "ecverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "exposed-ec-hashed-key",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),PK(H(r)),ECSIG(sk,PK(H(r))))"
+   ],
+   "exposed_fields": [
+    "b=PK(H(r))",
+    "s=ECSIG(sk,PK(H(r)))",
+    "z=ECSIG(H(r),tx)"
+   ],
+   "exposed_checks": [
+    "ecverify(pubkey,b,s)",
+    "committed(pre_sunset,H(pubkey,b,s))",
+    "ecverify(b,tx,z)"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "hidden-ec-hashed-key",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "pre|0|H(PK(sk),PK(H(q)))"
+   ],
+   "hidden_fields": [
+    "b=PK(H(q))",
+    "z=ECSIG(H(q),tx)"
+   ],
+   "hidden_checks": [
+    "committed(pre_sunset,H(pubkey,b))",
+    "ecverify(b,tx,z)"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "exposed-public-registration",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "sweep",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [],
+   "exposed_mode": "inplace",
+   "exposed_entries": [
+    "pre|0|H(PK(sk),H(r))",
+    "post|0|H(r,tx)"
+   ],
+   "exposed_fields": [
+    "u=r"
+   ],
+   "exposed_checks": [
+    "committed(pre_sunset,H(pubkey,H(u)))",
+    "committed(aged,H(u,tx))"
+   ]
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": true,
+   "live_exposed": true,
+   "safe_hidden": true,
+   "safe_exposed": false
+  }
+ },
+ {
+  "id": "not-live",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0,
+   "live_hidden": false,
+   "live_exposed": true,
+   "safe_hidden": false,
+   "safe_exposed": true
+  }
+ },
+ {
+  "id": "spec-unknown-name",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [],
+   "hidden_fields": [
+    "a=PK(zz)"
+   ],
+   "hidden_checks": [
+    "eq(H(a),keyhash)"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0
+  }
+ },
+ {
+  "id": "spec-signature-in-check",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [],
+   "hidden_fields": [
+    "k=sk"
+   ],
+   "hidden_checks": [
+    "eq(legacysig,ECSIG(k,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0
+  }
+ },
+ {
+  "id": "spec-version-1-entry",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "post|direct|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(aged,H(pubkey,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0
+  }
+ },
+ {
+  "id": "spec-pre-entry-names-tx",
+  "check": "migration_model",
+  "inputs": {
+   "protocol_name": "x",
+   "hidden_mode": "inplace",
+   "hidden_entries": [
+    "pre|0|H(PK(sk),tx)"
+   ],
+   "hidden_fields": [],
+   "hidden_checks": [
+    "committed(pre_sunset,H(pubkey,tx))"
+   ],
+   "exposed_mode": "sweep",
+   "exposed_entries": [],
+   "exposed_fields": [],
+   "exposed_checks": []
+  },
+  "expected": {
+   "passed": false,
+   "lifetime_wu_per_coin": 0.0,
+   "rush_blocks": 0.0
+  }
+ }
+]

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Starting submission: sweep every coin before the sunset",
+  "claims": [
+    "For the protocol declared in this submission's migration_model check (both classes use sweep: before the sunset each coin is spent with an ordinary signature into a new output locked by a post-quantum key), the protected checker returns passed: true, lifetime_wu_per_coin 1194.636 and rush_blocks 17623.628339. This is a statement about the symbolic model and cost table of rules.md only. It relies on the sunset preceding T_Q. It is not a claim of security on Bitcoin mainnet or of optimality."
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "migration_model",
+      "inputs": {
+        "protocol_name": "baseline-sweep",
+        "hidden_mode": "sweep",
+        "hidden_entries": [],
+        "hidden_fields": [],
+        "hidden_checks": [],
+        "exposed_mode": "sweep",
+        "exposed_entries": [],
+        "exposed_fields": [],
+        "exposed_checks": []
+      }
+    }
+  ]
+}

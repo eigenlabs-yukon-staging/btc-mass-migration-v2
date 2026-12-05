@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "name": "btc-mass-migration-v2",
+  "tracks": [
+    {
+      "name": "main",
+      "description": "Soft-fork spend rules for Bitcoin's existing outputs that stay safe after elliptic-curve keys break. A protected checker searches each declared rule for an attack by an adversary with a discrete-log oracle and meters block weight. Two scores, lower is better for both: mean weight units per coin until every coin has been spent once safely, and full blocks needed before the sunset. Sweeping every coin scores 1,194.636 and 17,623.628339.",
+      "category": "cryptography",
+      "mode": "pareto",
+      "promotionMode": "automatic",
+      "direction": "-",
+      "objectives": [
+        {
+          "name": "lifetime_wu_per_coin",
+          "direction": "-"
+        },
+        {
+          "name": "rush_blocks",
+          "direction": "-"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {},
+        "validity": {}
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": false
+      },
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 262144,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2,
+        "artifactArchive": {
+          "prefixes": [
+            "llmv-",
+            "verifier-"
+          ]
+        }
+      }
+    }
+  ]
+}
